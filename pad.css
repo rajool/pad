@@ -1,0 +1,136 @@
+/* The sign-in pad page (pad.js builds its content). Logical properties keep it right in a
+   right-to-left copy (dir="rtl" on <html>). */
+:root {
+  color-scheme: light dark;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --line: #d5dae3;
+  --field: #ffffff;
+  --page: #f4f6f9;
+  --accent: #1f5fbf;
+  --accent-ink: #ffffff;
+  --warn: #a23b1d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8ecf3;
+    --muted: #a3acbd;
+    --line: #3a4252;
+    --field: #1b2130;
+    --page: #11151f;
+    --accent: #6d9eff;
+    --accent-ink: #0b1020;
+    --warn: #ff9b7a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.1rem 2.5rem;
+}
+
+h1 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  margin: 0.25rem 0 1rem;
+}
+
+.pad-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 0.9rem;
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--field);
+}
+
+.pad-facts dt { color: var(--muted); }
+.pad-facts dd { margin: 0; overflow-wrap: anywhere; }
+.pad-host { font-weight: 650; }
+
+.pad-intro, .pad-expiry, .pad-cleared, .pad-note, .pad-done-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.8rem;
+}
+
+.pad-done-note { color: var(--ink); font-weight: 600; }
+
+.pad-row { margin: 0 0 1rem; }
+
+.pad-row > label:first-child {
+  display: block;
+  font-weight: 600;
+  margin-block-end: 0.35rem;
+}
+
+.pad-site-label {
+  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0.4rem;   /* both sides: the label may run the other way from the page */
+}
+
+.pad-site-label::before { content: "("; }
+.pad-site-label::after { content: ")"; }
+
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.8rem;
+}
+
+textarea {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+
+.pad-show {
+  display: inline-block;
+  margin-block-start: 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+button {
+  width: 100%;
+  font: inherit;
+  font-weight: 650;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.85rem 1rem;
+  margin: 0.25rem 0 0.8rem;
+}
+
+button:disabled { opacity: 0.6; }
+
+.pad-copy { margin-block-start: 0.8rem; }
+
+.pad-error {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+[hidden] { display: none !important; }
