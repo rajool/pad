@@ -338,7 +338,9 @@
         doneNote.textContent = t.copy_failed;
       });
     });
-    if (inputs.length) inputs[0].focus();
+    // No field takes the focus by itself: Chrome on iOS fills a saved password only
+    // into a field the person tapped (a focus with a user gesture), so a field this
+    // page focused on load would make it refuse ("Not secure").
   }
 
   root.yarPad = { PREFIX: PREFIX, STRINGS: STRINGS, parse: parse, aad: aad, seal: seal, b64uEncode: b64uEncode, b64uDecode: b64uDecode };
